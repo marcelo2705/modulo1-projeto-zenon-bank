@@ -28,5 +28,11 @@ public class Main {
         IO.println(transactions.size());
         transactions.stream().limit(10).forEach(IO::println);
 
+        IO.println("-----------------------------------------------");
+
+        List<Transaction> transactionsBadData = transactionIngestor.read("data/PS_BAD_DATA_log.csv");
+        IO.println(transactionsBadData.size());
+        transactionsBadData.stream().limit(10).forEach(IO::println);
+
     }
 }
