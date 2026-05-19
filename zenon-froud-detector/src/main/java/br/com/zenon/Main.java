@@ -2,6 +2,8 @@ package br.com.zenon;
 
 import java.math.BigDecimal;
 import java.util.List;
+import java.util.Map;
+import java.util.Set;
 
 //TIP To <b>Run</b> code, press <shortcut actionId="Run"/> or
 // click the <icon src="AllIcons.Actions.Execute"/> icon in the gutter.
@@ -34,5 +36,24 @@ public class Main {
         IO.println(transactionsBadData.size());
         transactionsBadData.stream().limit(10).forEach(IO::println);
 
+        IO.println("-----------------------------------------------");
+
+        FroundAnalyzer froundAnalyzer = new FroundAnalyzer(transactions);
+        IO.println("Total de fraudes: " + froundAnalyzer.countFroud());
+
+        List<BigDecimal> highestFraudsAmounts = froundAnalyzer.findsHighestValuesFrauds(3);
+        IO.println("Top 3 fraudes: ");
+        highestFraudsAmounts.forEach(amount -> IO.println("%.2f".formatted(amount)));
+
+        List<String> suspects = froundAnalyzer.findsHighestSuspects(5);
+        IO.println("Top 5 clientes suspeitos: ");
+        suspects.forEach(IO::println);
+
+        BigDecimal totalFroudLoss = froundAnalyzer.calculateTotalFraudLoss();
+        IO.println("Total de fraudes: " + totalFroudLoss);
+
+        Map<TransactionType, Long> fraudsByType = froundAnalyzer.countFraudsByType();
+        IO.println("Fraudes por tipo: ");
+        fraudsByType.forEach((type, count) -> IO.println(type + " - " + count));
     }
 }

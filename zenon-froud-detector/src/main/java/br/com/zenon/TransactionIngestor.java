@@ -10,12 +10,14 @@ import java.util.*;
 
 public class TransactionIngestor {
 
+    private static final long FROUND_LIMIT = 50_000;
+
     public List<Transaction> read (String filename) {
         try {
             return Files.readAllLines(Path.of(filename)).
                     stream()
                     .skip(1)
-                    .limit(1000)
+                    .limit(FROUND_LIMIT)
                     .map(this::getTransaction)
                     .filter(Optional::isPresent)
                     .map(Optional::get)
