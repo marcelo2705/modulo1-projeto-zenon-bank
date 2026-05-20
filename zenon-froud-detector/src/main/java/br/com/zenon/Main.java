@@ -55,5 +55,32 @@ public class Main {
         Map<TransactionType, Long> fraudsByType = froundAnalyzer.countFraudsByType();
         IO.println("Fraudes por tipo: ");
         fraudsByType.forEach((type, count) -> IO.println(type + " - " + count));
+
+        IO.println("-----------------------------------------------");
+
+        TransactionRepository transactionRepository;
+
+        transactionRepository = new TransactionListRepository(transactions);
+        String norFoundOriginName = "C1212314815";
+        transactionRepository.findByOriginName(norFoundOriginName).ifPresentOrElse(IO::println, () -> IO.println("Transação não encontrada para o cliente %s".formatted(norFoundOriginName)));
+
+        long startTimeList = System.nanoTime();
+        String foundOriginName = "C1868032458";
+        transactionRepository.findByOriginName(foundOriginName).ifPresentOrElse(IO::println, () -> IO.println("Transação não encontrada para o cliente %s".formatted(foundOriginName)));
+        long endTimeList = System.nanoTime();
+        IO.println("Tempo de consulta - List : " + (endTimeList - startTimeList) / 1_000_000.0 + "ms");
+
+        IO.println("-----------------------------------------------");
+
+        transactionRepository = new TransactionMapRepository(transactions);
+
+        startTimeList = System.nanoTime();
+        transactionRepository.findByOriginName(foundOriginName).ifPresentOrElse(IO::println, () -> IO.println("Transação não encontrada para o cliente %s".formatted(foundOriginName)));
+        endTimeList = System.nanoTime();
+        IO.println("Tempo de consulta - List : " + (endTimeList - startTimeList) / 1_000_000.0 + "ms");
+
+
+
+
     }
 }
