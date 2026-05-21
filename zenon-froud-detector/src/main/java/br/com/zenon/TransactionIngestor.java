@@ -18,7 +18,7 @@ public class TransactionIngestor {
                     stream()
                     .skip(1)
                     .limit(FROUND_LIMIT)
-                    .map(this::getTransaction)
+                    .map(this::parseTransaction)
                     .filter(Optional::isPresent)
                     .map(Optional::get)
                     .toList();
@@ -42,7 +42,7 @@ public class TransactionIngestor {
             if(lineCount == 1) continue;
             if(lineCount > 1001) break;
 
-            var transaction = getTransaction(line);
+            var transaction = parseTransaction(line);
             transactions.add(transaction.get());
         }
 
@@ -54,7 +54,7 @@ public class TransactionIngestor {
         return transactions;
     }
 
-    private Optional<Transaction> getTransaction(String line) {
+    private Optional<Transaction> parseTransaction(String line) {
         try {
             String[] chunks = line.split(",");
 
