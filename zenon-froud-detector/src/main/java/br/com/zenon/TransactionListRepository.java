@@ -22,4 +22,11 @@ public class TransactionListRepository implements TransactionRepository {
                         .equals(originName)).
                 findFirst();
     }
+
+    @Override
+    public void save(Transaction transaction) {
+        this.transaction.add(transaction);
+    }
+
+
 }
